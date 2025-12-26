@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-[#2d3748] p-6 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center mb-10">
+                    <div class="bg-white/10 p-2 rounded-lg mr-3">
+                        <img src="/static/images/header/logo.svg" alt="logo">
+                    </div>
+                    <span class="text-white text-2xl font-bold">Mofi</span>
+                </div>
+                <button class="w-full flex items-center justify-center p-3 bg-white/10 rounded-lg">
+                    <img src="/static/images/header/menu.svg" alt="menu">
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1">
+            <!-- Header -->
+            <header class="bg-white shadow-sm p-4 flex items-center justify-between">
+                <!-- Left Section -->
+                <div class="flex items-center">
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Ecommerce Dashboard</h1>
+                        <div class="flex items-center text-sm text-gray-500 mt-1">
+                            <img src="/static/images/header/home.svg" class="w-4 h-4 mr-2" alt="home">
+                            <span>/ Dashboard /</span>
+                            <span class="text-purple-600 ml-1">Ecommerce</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Bar -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <img src="/static/images/header/search.svg" class="w-5 h-5 text-gray-400" alt="search">
+                        </span>
+                        <input type="text" placeholder="Search Mofi.." class="bg-gray-50 border border-gray-200 rounded-full py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+
+                    <!-- Icons -->
+                    <div class="flex items-center space-x-2">
+                        <button class="p-2 rounded-full hover:bg-gray-100">
+                             <img src="/static/images/header/link.svg" class="w-6 h-6 text-gray-500" alt="link">
+                        </button>
+                        <button class="p-2 rounded-full hover:bg-gray-100">
+                            <img src="/static/images/header/fullscreen.svg" class="w-6 h-6 text-gray-500" alt="fullscreen">
+                        </button>
+                        <div class="relative">
+                            <button class="p-2 rounded-full hover:bg-gray-100">
+                                <img src="/static/images/header/notification.svg" class="w-6 h-6 text-gray-500" alt="notification">
+                            </button>
+                            <span class="absolute top-0 right-0 block h-4 w-4 rounded-full bg-purple-500 text-white text-xs flex items-center justify-center">4</span>
+                        </div>
+                        <button class="p-2 rounded-full hover:bg-gray-100">
+                            <img src="/static/images/header/bookmark.svg" class="w-6 h-6 text-gray-500" alt="bookmark">
+                        </button>
+                        <button class="p-2 rounded-full hover:bg-gray-100">
+                            <img src="/static/images/header/moon.svg" class="w-6 h-6 text-gray-500" alt="moon">
+                        </button>
+                        <div class="relative">
+                           <button class="p-2 rounded-full hover:bg-gray-100">
+                               <img src="/static/images/header/mail.svg" class="w-6 h-6 text-gray-500" alt="mail">
+                           </button>
+                           <span class="absolute top-0 right-0 block h-4 w-4 rounded-full bg-sky-500 text-white text-xs flex items-center justify-center">3</span>
+                        </div>
+                        <button class="p-2 rounded-full hover:bg-gray-100">
+                           <img src="/static/images/header/cart.svg" class="w-6 h-6 text-gray-500" alt="cart">
+                        </button>
+                    </div>
+
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-3">
+                        <img class="w-10 h-10 rounded-full" src="https://i.pravatar.cc/40?u=alenmiller" alt="User avatar">
+                        <div>
+                            <p class="font-semibold text-sm text-gray-800">Alen Miller</p>
+                            <p class="text-xs text-gray-500">UI Designer</p>
+                        </div>
+                        <img src="/static/images/header/chevron-down.svg" class="w-4 h-4 text-gray-400" alt="chevron-down">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content would go here -->
+            <div class="p-6">
+                <!-- Rest of the dashboard content -->
+            </div>
+        </main>
+    </div>
+</body>
+</html>

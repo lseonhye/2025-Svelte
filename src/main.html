@@ -1,0 +1,344 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>
+        ::-webkit-scrollbar { display: none; }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "primary": "#6366F1",
+        "secondary": "#8B5CF6",
+        "accent": "#06B6D4",
+        "error": "#DF3F40"
+      },
+      "fontFamily": {
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-gray-50">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-blue-50 shadow-lg">
+            <div id="logo-section" class="p-6 border-b border-blue-100">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-university text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-semibold text-gray-800">컴퓨터공학과</h2>
+                        <p class="text-sm text-gray-600">관리시스템</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="user-info" class="p-4 border-b border-blue-100">
+                <div class="flex items-center space-x-3">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Admin" class="w-8 h-8 rounded-full">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-800">관리자: 김철수님</p>
+                    </div>
+                    <button class="text-gray-500 hover:text-error">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <nav id="nav-menu" class="p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <span class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-primary text-white cursor-pointer">
+                            <i class="fas fa-home"></i>
+                            <span>홈</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-blue-100 cursor-pointer">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>회의실 예약</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-blue-100 cursor-pointer">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>졸업작품 관리</span>
+                        </span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-1 overflow-y-auto">
+            <!-- Hero Video Section -->
+            <section id="hero-video" class="p-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">홈 영상 등록 영역</h2>
+                    <div class="bg-gray-100 rounded-lg p-8 text-center mb-4">
+                        <i class="fas fa-video text-4xl text-gray-400 mb-3"></i>
+                        <p class="text-gray-600 mb-2">현재 등록된 영상: 학과소개_2024.mp4</p>
+                        <p class="text-sm text-gray-500">업로드 날짜: 2024.01.15</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-indigo-600">수정</button>
+                        <button class="px-4 py-2 bg-error text-white rounded-lg hover:bg-red-600">삭제</button>
+                        <button class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">저장</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Cards -->
+            <section id="summary-cards" class="px-6 pb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-building text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">전체 회의실 수</p>
+                                <p class="text-2xl font-semibold text-gray-800">10</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-calendar-check text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">오늘 예약 수</p>
+                                <p class="text-2xl font-semibold text-gray-800">7</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-folder text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">전체 프로젝트 수</p>
+                                <p class="text-2xl font-semibold text-gray-800">45</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-bullhorn text-yellow-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">게시판 공지사항 수</p>
+                                <p class="text-2xl font-semibold text-gray-800">12</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-users text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">오늘 예약된 사람 수</p>
+                                <p class="text-2xl font-semibold text-gray-800">15</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-times-circle text-error text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">최근 예약 취소 건수</p>
+                                <p class="text-2xl font-semibold text-gray-800">3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Reservations -->
+            <section id="today-reservations" class="px-6 pb-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">오늘 회의실 예약 현황</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 px-4 font-medium text-gray-600">시간</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-600">회의실명</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-600">예약자명</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-600">상태</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3 px-4">09:00-10:00</td>
+                                    <td class="py-3 px-4">강의실 A</td>
+                                    <td class="py-3 px-4">이영희</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-sm">확정</span></td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3 px-4">10:30-12:00</td>
+                                    <td class="py-3 px-4">회의실 B</td>
+                                    <td class="py-3 px-4">박민수</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">대기</span></td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3 px-4">14:00-16:00</td>
+                                    <td class="py-3 px-4">세미나실</td>
+                                    <td class="py-3 px-4">최지원</td>
+                                    <td class="py-3 px-4"><span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-sm">확정</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Projects & Notices -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-6 pb-6">
+                <!-- Recent Projects -->
+                <section id="recent-projects" class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">최근 등록된 프로젝트</h3>
+                        <button class="text-primary hover:text-indigo-600 text-sm">더보기</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-3">
+                            <div class="w-full h-24 bg-gray-100 rounded mb-2"></div>
+                            <p class="text-sm font-medium text-gray-800">AI 챗봇 시스템</p>
+                            <p class="text-xs text-gray-500">김학생</p>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-3">
+                            <div class="w-full h-24 bg-gray-100 rounded mb-2"></div>
+                            <p class="text-sm font-medium text-gray-800">웹 포트폴리오</p>
+                            <p class="text-xs text-gray-500">이학생</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pinned Notices -->
+                <section id="pinned-notices" class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">핀 공지사항 요약</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3 p-3 border border-gray-100 rounded-lg">
+                            <i class="fas fa-thumbtack text-primary mt-1"></i>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-800">2024년 졸업작품 발표회 안내</p>
+                                <p class="text-sm text-gray-500">2024.01.20</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 p-3 border border-gray-100 rounded-lg">
+                            <i class="fas fa-thumbtack text-primary mt-1"></i>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-800">회의실 이용 규정 변경</p>
+                                <p class="text-sm text-gray-500">2024.01.18</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Quick Actions -->
+            <section id="quick-actions" class="px-6 pb-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">빠른 등록</h3>
+                    <div class="flex space-x-4">
+                        <button class="flex items-center space-x-2 px-6 py-3 bg-accent text-white rounded-lg hover:bg-cyan-600">
+                            <i class="fas fa-plus"></i>
+                            <span>작품 등록</span>
+                        </button>
+                        <button class="flex items-center space-x-2 px-6 py-3 bg-secondary text-white rounded-lg hover:bg-purple-600">
+                            <i class="fas fa-plus"></i>
+                            <span>회의실 등록</span>
+                        </button>
+                        <button class="flex items-center space-x-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-indigo-600">
+                            <i class="fas fa-plus"></i>
+                            <span>공지사항 등록</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weekly Calendar Widget -->
+            <section id="weekly-calendar" class="px-6 pb-6">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">이번 주 캘린더</h3>
+                    <div class="grid grid-cols-7 gap-2">
+                        <div class="text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-2">월</p>
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm">22</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-2">화</p>
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm bg-primary text-white">23</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-2">수</p>
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm">24</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-2">목</p>
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm relative">
+                                25
+                                <div class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-2">금</p>
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm">26</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-2">토</p>
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm text-gray-400">27</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-2">일</p>
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm text-gray-400">28</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body></html>
